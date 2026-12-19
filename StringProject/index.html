@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>String Project</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1 class="display-3 p-5 text-center " style="text-shadow: 2px 2px 2px rgb(247, 0, 255);">STRING OPEARTIONS IN JS</h1>
+
+    <div class="container w-50">
+        <div class="mb-3">
+            <textarea class="form-control" id="inputPara" rows="3" style="border: 2px solid #b9a6f5;
+    border-radius: 10px;"></textarea>
+        </div>
+        <div class="container bg-secondary text-white p-4 my-3" style=" background: linear-gradient(120deg, #503096, #4b318e);
+    color: white; border-radius: 10px;" id="result">Result</div>
+       
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3 mb-2"><button class="btn btn-purple" onclick="toCapitalize()">Capitalize</button></div>
+            <div class="col-md-3 mb-2"><button class="btn btn-purple" onclick="toSmallCase()">Convert to small case</button></div>
+            <div class="col-md-3 mb-2"><button class="btn btn-purple" onclick="toTitleCase()">Title Case</button></div>
+            <div class="col-md-3 mb-2"><button class="btn btn-purple" onclick="countSpaces()">Count spaces</button></div>
+            <div class="col-md-3 mb-2"><button class="btn btn-purple" onclick="replaceSpaceWithHyphen()">Replace spaces with hyphen(-)</button></div>
+            <div class="col-md-3 mb-2 "><button class="btn btn-purple" onclick="countLines()">Count lines</button></div>
+            <div class="col-md-3 mb-2"><button class="btn btn-purple" onclick="countVowels()">Count Vowels</button></div>
+            <div class="col-md-3 mb-2"><button class="btn btn-purple" onclick="countConsonents()">Count Consonants</button></div>
+            <div class="col-md-3 mb-2"><button class="btn btn-purple" onclick="reverseTheString()">Reverse the string</button></div>
+            <div class="col-md-3 mb-2"><button class="btn btn-purple" onclick="checkPalindrom()">Check palindrom</button></div>
+            <div class="col-md-3 mb-2"><button class="btn btn-purple" onclick="sortTheString()">Sort the string</button></div>
+            <div class="col-md-3 mb-2"><button class="btn btn-purple" onclick="ReverseStrNotWord()">Reverse the given sentence but word keep same</button></div>
+
+
+        </div>
+    </div>
+    <script src="./script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
