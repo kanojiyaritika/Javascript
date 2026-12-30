@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sort Names Alphabetically</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .main-box {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 25px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 8px lightgray;
+        }
+        h2 {
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+        .name-list {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+        }
+        .name-item {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        .name-item:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .name-item:hover {
+            background-color: #dcecff;
+        }
+        .name-item:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="main-box">
+            <h2>Sort Names Alphabetically</h2>
+
+            <div class="d-flex flex-wrap gap-3 mb-3">
+                <input type="text" id="nameInput"
+                    class="form-control"
+                    style="width: 190px;"
+                    placeholder="Enter a name">
+                <button class="btn btn-primary" onclick="addName()">Add Name</button>
+                <button class="btn btn-primary" onclick="sortNames()">Sort</button>
+                <button class="btn btn-primary" onclick="resetNames()">Reset</button>
+            </div>
+
+            <p id="error" class="text-danger small"></p>
+            <div class="name-list">
+                <h5>Names List</h5>
+                <div id="displayNames">
+                    <p class="text-muted">No names added yet.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+
+        let names = [];
+        const nameInput = document.getElementById("nameInput");
+        const displayNames = document.getElementById("displayNames");
+        const error = document.getElementById("error");
+
+        function addName() {
+            let name = nameInput.value.trim();
+            if (name === "") {
+                error.innerHTML = "Please enter a name.";
+                return;
+            }
+            error.innerHTML = "";
+            names.push(name);
+            displayList();
+            nameInput.value = "";
+        }
+
+        function displayList() {
+            displayNames.innerHTML = "";
+            if (names.length === 0) {
+
+                displayNames.innerHTML =
+                    '<p class="text-muted">No names added yet.</p>';
+                return;
+            }
+
+            names.forEach(function(name, index) {
+
+                displayNames.innerHTML += `
+                    <div class="name-item">
+                        ${index + 1}. ${name}
+                    </div>
+                `;
+            });
+        }
+
+        function sortNames() {
+            names.sort(function(a, b) {
+                return a.localeCompare(b, undefined, {
+                    sensitivity: "base"
+                });
+            });
+            displayList();
+        }
+
+        function resetNames() {
+            names = [];
+            displayNames.innerHTML =
+                '<p class="text-muted">No names added yet.</p>';
+
+            nameInput.value = "";
+            error.innerHTML = "";
+        }
+    </script>
+</body>
+</html>

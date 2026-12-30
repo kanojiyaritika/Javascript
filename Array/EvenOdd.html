@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Even and Odd Number Filter</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        h2 {
+            font-weight: bold;
+        }
+
+        .card {
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .card-body {
+            min-height: 60px;
+        }
+
+        .number-badge {
+            display: inline-block;
+            background-color: #f1f3f5;
+            padding: 5px 9px;
+            margin: 3px;
+            border-radius: 15px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container mt-4">
+
+        <h2>Even and Odd Number Filter</h2>
+
+        <div class="input-group mb-2">
+            <input type="number" id="numberInput" class="form-control"
+                placeholder="Enter a whole number">
+
+            <button class="btn btn-primary" onclick="addNumber()">
+                Add Number
+            </button>
+        </div>
+
+        <p id="error" class="text-danger small"></p>
+
+        <div class="mb-3">
+            <button class="btn btn-success btn-sm" onclick="showEven()">
+                Show Even
+            </button>
+
+            <button class="btn btn-warning btn-sm" onclick="showOdd()">
+                Show Odd
+            </button>
+
+            <button class="btn btn-danger btn-sm" onclick="clearArrays()">
+                Clear
+            </button>
+        </div>
+
+        <!-- Original Array -->
+        <div class="card mb-3">
+            <div class="card-header bg-primary text-white">
+                Original Array
+            </div>
+
+            <div class="card-body" id="originalArray"></div>
+        </div>
+
+        <div class="row">
+
+            <!-- Even Numbers -->
+            <div class="col-md-6 mb-3">
+                <div class="card border-success">
+                    <div class="card-header bg-success text-white">
+                        Even Numbers
+                    </div>
+
+                    <div class="card-body" id="evenArray"></div>
+                </div>
+            </div>
+
+            <!-- Odd Numbers -->
+            <div class="col-md-6 mb-3">
+                <div class="card border-warning">
+                    <div class="card-header bg-warning">
+                        Odd Numbers
+                    </div>
+
+                    <div class="card-body" id="oddArray"></div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        let numbers = [];
+
+        const numberInput = document.getElementById("numberInput");
+        const originalArray = document.getElementById("originalArray");
+        const evenArray = document.getElementById("evenArray");
+        const oddArray = document.getElementById("oddArray");
+        const error = document.getElementById("error");
+
+        // Add Number
+        function addNumber() {
+
+            let num = Number(numberInput.value);
+
+            if (numberInput.value.trim() === "" || !Number.isInteger(num)) {
+                error.innerHTML = "Please enter a valid whole number.";
+                return;
+            }
+
+            error.innerHTML = "";
+
+            numbers.push(num);
+
+            displayNumbers(numbers, originalArray);
+
+            numberInput.value = "";
+        }
+
+        // Display Numbers
+        function displayNumbers(arr, element) {
+
+            element.innerHTML = "";
+
+            arr.forEach(function(num) {
+
+                element.innerHTML +=
+                    `<span class="number-badge">${num}</span>`;
+
+            });
+        }
+
+        // Show Even Numbers
+        function showEven() {
+
+            let even = numbers.filter(function(num) {
+                return num % 2 === 0;
+            });
+
+            displayNumbers(even, evenArray);
+        }
+
+        // Show Odd Numbers
+        function showOdd() {
+
+            let odd = numbers.filter(function(num) {
+                return num % 2 !== 0;
+            });
+
+            displayNumbers(odd, oddArray);
+        }
+
+        // Clear Arrays
+        function clearArrays() {
+
+            numbers = [];
+
+            originalArray.innerHTML = "";
+            evenArray.innerHTML = "";
+            oddArray.innerHTML = "";
+
+            error.innerHTML = "";
+            numberInput.value = "";
+        }
+
+    </script>
+
+</body>
+</html>

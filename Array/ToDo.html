@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Task Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+</head>
+
+<body>
+    <div class="container">
+        <div class="card">
+            <h1 class="text-center">To Do Management</h1>
+            <div class="container w-50">
+            <div class="form-group mb-3">
+                <input type="text" class="form-control" id="toDoInput" placeholder="Enter Task">
+            </div>
+            <div>
+                <button id="addTask" class="btn btn-primary">ADD TASK</button>
+                <button id="clearAll" class="btn btn-secondary">CLEAR ALL</button>
+            </div>
+            <ul id="listOfToDo" class="list-group list-group-flush"></ul>
+            </div>
+        </div>
+    </div>
+    <script>
+            let toDos = []
+            const toDoInputElmt = document.querySelector('#toDoInput')
+            const addTaskElmt = document.querySelector("#addTask")
+            const clearAllElmt = document.querySelector("#clearAll")
+            const listOfToDoElmt = document.querySelector('#listOfToDo')
+
+            function addNewTask(){
+                taskTitle = toDoInputElmt.value 
+                toDos.push(taskTitle)
+                console.log(toDos)
+                toDoInputElmt.value = ''
+                renderToDos()
+            }
+
+            addTaskElmt.addEventListener('click', addNewTask)
+            clearAllElmt.addEventListener('click', ()=>{
+                toDos = []
+                renderToDos()
+            })
+
+            function renderToDos(){
+                if(toDos.length == 0 ){
+                    listOfToDoElmt.textContent = "NO TASK AVAILABLE"
+                }else{
+                listOfToDoElmt.innerHTML = toDos.map((toDo,index)=>`
+                                    <li class="list-group-item"><i>${toDo} </i>
+                                        <button class="btn btn-danger" onClick="deleteToDo(${index})">DELETE</button>
+                                        </li>
+                `).join('')
+                }
+            }
+            function deleteToDo(index){
+                toDos.splice(index, 1)
+                renderToDos()
+            }
+            renderToDos()
+    </script>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

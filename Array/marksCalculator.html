@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Marks Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  </head>
+  <body>
+
+    <div class="container">
+        <div class="shadow p-5">
+            <h1 class="text-center">Students Marks Calculator</h1>
+            <div class="mb-3">
+                <input type="number" class="form-control" 
+                id="marks" placeholder="Enter marks here">
+            </div>
+            
+            <button class="btn btn-primary " onclick="addMarks()">Add Mark</button>
+            <button class="btn btn-primary" onclick="calculate()">Calculate</button>
+            <button class="btn btn-primary" onclick="resetMarks()">Reset</button>
+        <div class="card">
+            <div class="container" id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        const marks = []
+        function addMarks(){
+            newMarks = Number(document.querySelector("#marks").value)
+            console.log(typeof newMarks)
+            marks.push(newMarks)
+            console.log(marks) 
+            document.querySelector("#marks").value = ''
+        }
+        function calculate(){
+            totalMarks = marks.reduce((s,n)=>s+n,0)
+            totalSubjects = marks.length
+            averageMarks = totalMarks / totalSubjects
+            percentage = (totalMarks / (totalSubjects * 100))*100
+            HighestMarks = marks.sort()[totalSubjects-1]
+            LowestMarks = marks.sort()[0]
+            document.getElementById("result").innerHTML = `
+                <p><b>Total Marks </b>: ${totalMarks} </p>
+                <p><b>Average Marks </b>: ${averageMarks} </p>
+                <p><b>Percentage </b>: ${percentage} </p>
+                <p><b>Highest Marks </b>: ${HighestMarks} </p>
+                <p><b>Lowest Marks </b>: ${LowestMarks} </p>
+            `
+        }
+        function resetMarks() {
+            marks.length = 0;
+            document.querySelector("#marks").value = "";
+            document.getElementById("result").innerHTML = "";
+            console.log("Array cleared:", marks);
+        }
+
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  </body>
+</html>
